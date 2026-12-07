@@ -12,7 +12,7 @@ import * as path from 'path';
 import { Readable } from 'stream';
 import { finished } from 'stream/promises';
 import { extensionContext } from '../../extension';
-import { create } from 'tar';
+import { createSync } from 'tar';
 import { Manager } from '../manager';
 import { YamlCommands } from '../../shared/yamlCommands';
 import {
@@ -1735,13 +1735,12 @@ export class UploadFunctionality {
                         fs.close(fd);
                     });
 
-                    create(
+                    createSync(
                         {
                             file: path.join(
                                 downloadPathFolder,
                                 FILE_NAMES.IMAGE_TAR
                             ),
-                            sync: true,
                             cwd: downloadPathFolder,
                         },
                         ['config.json', 'manifest.json', 'blobs']
