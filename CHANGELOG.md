@@ -9,6 +9,16 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 ### Fixed
 
 - CVE-2026-110816: qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)
+- CVE-2026-140235: node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection
+- CVE-2026-140237: node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling
+- CVE-2026-140241: node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd
+- CVE-2026-140242: node-tar: Non-finite PAX size (Infinity) bypasses validation, causing extraction entry loss and an uncaught exception when re-packing
+- CVE-2026-140245: node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'
+- CVE-2026-140248: node-tar: Nested symlink target can escape node-tar extraction root
+- CVE-2026-140249: node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain
+- CVE-2026-140250: node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)
+- CVE-2026-140251: node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path
+- CVE-2026-140252: node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)
 
 ### Changed
 
