@@ -8,6 +8,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ### Fixed
 
+- CVE-2026-137198: cross-spawn: Argument injection on Windows via backslashes before a double quote
 - CVE-2026-110816: qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)
 - CVE-2026-140235: node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection
 - CVE-2026-140237: node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling
