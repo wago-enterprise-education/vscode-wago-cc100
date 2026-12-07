@@ -6,6 +6,8 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [0.2.14] - 2026-12-07
+
 ### Fixed
 
 - CVE-2026-137198: cross-spawn: Argument injection on Windows via backslashes before a double quote
